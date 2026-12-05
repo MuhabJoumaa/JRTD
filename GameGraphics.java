@@ -23,7 +23,7 @@ import javax.swing.JOptionPane;
 import javax.swing.SwingWorker;
 import jiconfont.icons.font_awesome.FontAwesome;
 
-public final class GameGraphics extends javax.swing.JFrame implements PlayersScanning {
+public class GameGraphics extends javax.swing.JFrame implements PlayersScanning {
 
     private volatile List<String> ipAddresses;
     private Server server = null;

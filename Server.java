@@ -16,8 +16,8 @@ import javax.swing.JOptionPane;
 
 public class Server {
 
-    private ServerSocket serversocket = null;
-    private Socket clientsocket = null;
+    protected ServerSocket serversocket = null;
+    protected Socket clientsocket = null;
     private InputStream is = null;
     private ObjectInputStream ois = null;
     private List<String> ipAddresses;
@@ -79,12 +79,12 @@ public class Server {
         }
     }
 
-    private class ReceivingThread implements Runnable {
+    protected class ReceivingThread implements Runnable {
 
         private Data data = null;
         private final GameGraphics game;
 
-        private ReceivingThread(GameGraphics game) {
+        protected ReceivingThread(GameGraphics game) {
             this.game = game;
         }
 
