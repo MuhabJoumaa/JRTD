@@ -1,0 +1,289 @@
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00000000560973f6, pid=10824, tid=0x0000000000002284
+#
+# JRE version: Java(TM) SE Runtime Environment (8.0_111-b14) (build 1.8.0_111-b14)
+# Java VM: Java HotSpot(TM) 64-Bit Server VM (25.111-b14 mixed mode windows-amd64 compressed oops)
+# Problematic frame:
+# V  [jvm.dll+0x1473f6]
+#
+# Failed to write core dump. Minidumps are not enabled by default on client versions of Windows
+#
+# If you would like to submit a bug report, please visit:
+#   http://bugreport.java.com/bugreport/crash.jsp
+#
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x0000000002f62800):  JavaThread "main" [_thread_in_vm, id=8836, stack(0x0000000002d70000,0x0000000002e70000)]
+
+siginfo: ExceptionCode=0xc0000005, reading address 0x0000000000000000
+
+Registers:
+RAX=0x0000000000000000, RBX=0x0000000002f62800, RCX=0x0000000000000280, RDX=0x0000000000000000
+RSP=0x0000000002e6e0f0, RBP=0x0000000000000042, RSI=0x0000000000000000, RDI=0x0000000002f629f8
+R8 =0x0000000000000042, R9 =0x00000000566eed50, R10=0x00000000030809a0, R11=0x00000000566eed50
+R12=0x0000000002e6e1e8, R13=0x0000000000001388, R14=0x0000000002e6e2d8, R15=0x0000000002e6e2d0
+RIP=0x00000000560973f6, EFLAGS=0x0000000000010202
+
+Top of Stack: (sp=0x0000000002e6e0f0)
+0x0000000002e6e0f0:   0000000002e6e2d0 0000000055f1d39c
+0x0000000002e6e100:   0000000002e6e2a0 0000000002f629f8
+0x0000000002e6e110:   0000000002e6e1e8 0000000000001388
+0x0000000002e6e120:   0000000002f629f8 0000000055f1df2c
+0x0000000002e6e130:   0000000002f629f8 0000000002e6e2a0
+0x0000000002e6e140:   0000000002e6e1e0 0000000055f124e4
+0x0000000002e6e150:   0000000002e6e1e0 0000000002f62800
+0x0000000002e6e160:   0000000019edc6b8 00006825a721272b
+0x0000000002e6e170:   0000000002f62800 0000000019edc6b8
+0x0000000002e6e180:   0000000000000000 0000000000000548
+0x0000000002e6e190:   0000000000000031 0000000002e6e2a0
+0x0000000002e6e1a0:   0000000002f629f8 0000000055f12531
+0x0000000002e6e1b0:   00000000000003d8 0000000002f62c70
+0x0000000002e6e1c0:   0000000019edc6c0 0000000002f62800
+0x0000000002e6e1d0:   0000000002e6e1e0 0000000002f62801
+0x0000000002e6e1e0:   000000000000001c 0000000003080720 
+
+Instructions: (pc=0x00000000560973f6)
+0x00000000560973d6:   a9 00 00 00 30 74 08 48 8b cb e8 db b1 0f 00 c7
+0x00000000560973e6:   83 70 02 00 00 06 00 00 00 80 3d 6b 3f 6c 00 00
+0x00000000560973f6:   48 8b 16 74 16 44 8b 4a 08 8b 0d a3 73 65 00 49
+0x0000000056097406:   d3 e1 4c 03 0d 91 73 65 00 eb 04 4c 8b 4a 08 48 
+
+
+Register to memory mapping:
+
+RAX=0x0000000000000000 is an unknown value
+RBX=0x0000000002f62800 is a thread
+RCX=0x0000000000000280 is an unknown value
+RDX=0x0000000000000000 is an unknown value
+RSP=0x0000000002e6e0f0 is pointing into the stack for thread: 0x0000000002f62800
+RBP=0x0000000000000042 is an unknown value
+RSI=0x0000000000000000 is an unknown value
+RDI=0x0000000002f629f8 is an unknown value
+R8 =0x0000000000000042 is an unknown value
+R9 =0x00000000566eed50 is an unknown value
+R10=0x00000000030809a0 is at code_begin+1632 in an Interpreter codelet
+method entry point (kind = native)  [0x0000000003080340, 0x0000000003081360]  4128 bytes
+R11=0x00000000566eed50 is an unknown value
+R12=0x0000000002e6e1e8 is pointing into the stack for thread: 0x0000000002f62800
+R13=0x0000000000001388 is an unknown value
+R14=0x0000000002e6e2d8 is pointing into the stack for thread: 0x0000000002f62800
+R15=0x0000000002e6e2d0 is pointing into the stack for thread: 0x0000000002f62800
+
+
+Stack: [0x0000000002d70000,0x0000000002e70000],  sp=0x0000000002e6e0f0,  free space=1016k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x1473f6]
+C  [net.dll+0xdf2c]
+C  [net.dll+0x2531]
+C  0x00000000030809cc
+
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+j  java.net.DualStackPlainSocketImpl.bind0(ILjava/net/InetAddress;IZ)V+0
+j  java.net.DualStackPlainSocketImpl.socketBind(Ljava/net/InetAddress;I)V+26
+j  java.net.AbstractPlainSocketImpl.bind(Ljava/net/InetAddress;I)V+55
+j  java.net.PlainSocketImpl.bind(Ljava/net/InetAddress;I)V+6
+j  java.net.ServerSocket.bind(Ljava/net/SocketAddress;I)V+132
+j  java.net.ServerSocket.<init>(IILjava/net/InetAddress;)V+95
+j  monopoly.Server.<init>(Ljava/net/InetAddress;Ljava/util/List;)V+60
+j  monopoly.ServerTest.setUp()V+143
+v  ~StubRoutines::call_stub
+j  sun.reflect.NativeMethodAccessorImpl.invoke0(Ljava/lang/reflect/Method;Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;+0
+j  sun.reflect.NativeMethodAccessorImpl.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;+100
+j  sun.reflect.DelegatingMethodAccessorImpl.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;+6
+j  java.lang.reflect.Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;+56
+j  org.junit.runners.model.FrameworkMethod$1.runReflectiveCall()Ljava/lang/Object;+15
+j  org.junit.internal.runners.model.ReflectiveCallable.run()Ljava/lang/Object;+1
+j  org.junit.runners.model.FrameworkMethod.invokeExplosively(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;+10
+j  org.junit.internal.runners.statements.RunBefores.evaluate()V+38
+j  org.junit.internal.runners.statements.RunAfters.evaluate()V+12
+j  org.junit.runners.ParentRunner.runLeaf(Lorg/junit/runners/model/Statement;Lorg/junit/runner/Description;Lorg/junit/runner/notification/RunNotifier;)V+17
+j  org.junit.runners.BlockJUnit4ClassRunner.runChild(Lorg/junit/runners/model/FrameworkMethod;Lorg/junit/runner/notification/RunNotifier;)V+30
+j  org.junit.runners.BlockJUnit4ClassRunner.runChild(Ljava/lang/Object;Lorg/junit/runner/notification/RunNotifier;)V+6
+j  org.junit.runners.ParentRunner$3.run()V+12
+j  org.junit.runners.ParentRunner$1.schedule(Ljava/lang/Runnable;)V+1
+j  org.junit.runners.ParentRunner.runChildren(Lorg/junit/runner/notification/RunNotifier;)V+44
+j  org.junit.runners.ParentRunner.access$000(Lorg/junit/runners/ParentRunner;Lorg/junit/runner/notification/RunNotifier;)V+2
+j  org.junit.runners.ParentRunner$2.evaluate()V+8
+j  org.junit.runners.ParentRunner.run(Lorg/junit/runner/notification/RunNotifier;)V+20
+j  junit.framework.JUnit4TestAdapter.run(Ljunit/framework/TestResult;)V+13
+j  org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner.run()V+702
+j  org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner.launch(Lorg/apache/tools/ant/taskdefs/optional/junit/JUnitTest;[Ljava/lang/String;ZZZZZZ)I+41
+j  org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner.main([Ljava/lang/String;)V+1016
+v  ~StubRoutines::call_stub
+
+---------------  P R O C E S S  ---------------
+
+Java Threads: ( => current thread )
+  0x00000000175ca800 JavaThread "Service Thread" daemon [_thread_blocked, id=15052, stack(0x0000000018a90000,0x0000000018b90000)]
+  0x00000000175bc000 JavaThread "C1 CompilerThread1" daemon [_thread_blocked, id=8900, stack(0x0000000018990000,0x0000000018a90000)]
+  0x000000001755f000 JavaThread "C2 CompilerThread0" daemon [_thread_blocked, id=19332, stack(0x0000000018890000,0x0000000018990000)]
+  0x0000000017553000 JavaThread "JDWP Command Reader" daemon [_thread_in_native, id=15984, stack(0x0000000018790000,0x0000000018890000)]
+  0x0000000017551800 JavaThread "JDWP Event Helper Thread" daemon [_thread_blocked, id=10736, stack(0x0000000018690000,0x0000000018790000)]
+  0x0000000017542800 JavaThread "JDWP Transport Listener: dt_shmem" daemon [_thread_blocked, id=1148, stack(0x0000000018590000,0x0000000018690000)]
+  0x000000001753b800 JavaThread "Attach Listener" daemon [_thread_blocked, id=6904, stack(0x0000000018490000,0x0000000018590000)]
+  0x0000000017538000 JavaThread "Signal Dispatcher" daemon [_thread_blocked, id=8016, stack(0x0000000018390000,0x0000000018490000)]
+  0x0000000003058800 JavaThread "Finalizer" daemon [_thread_blocked, id=11960, stack(0x0000000018180000,0x0000000018280000)]
+  0x000000000304e800 JavaThread "Reference Handler" daemon [_thread_blocked, id=12836, stack(0x0000000018080000,0x0000000018180000)]
+=>0x0000000002f62800 JavaThread "main" [_thread_in_vm, id=8836, stack(0x0000000002d70000,0x0000000002e70000)]
+
+Other Threads:
+  0x0000000017506800 VMThread [stack: 0x0000000017f80000,0x0000000018080000] [id=7816]
+  0x00000000175dc000 WatcherThread [stack: 0x0000000018ce0000,0x0000000018de0000] [id=4776]
+
+VM state:not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+Heap:
+ PSYoungGen      total 35840K, used 24037K [0x00000000d8300000, 0x00000000dab00000, 0x0000000100000000)
+  eden space 30720K, 78% used [0x00000000d8300000,0x00000000d9a795e8,0x00000000da100000)
+  from space 5120K, 0% used [0x00000000da600000,0x00000000da600000,0x00000000dab00000)
+  to   space 5120K, 0% used [0x00000000da100000,0x00000000da100000,0x00000000da600000)
+ ParOldGen       total 81920K, used 0K [0x0000000088800000, 0x000000008d800000, 0x00000000d8300000)
+  object space 81920K, 0% used [0x0000000088800000,0x0000000088800000,0x000000008d800000)
+ Metaspace       used 11200K, capacity 11338K, committed 11648K, reserved 1058816K
+  class space    used 1272K, capacity 1347K, committed 1408K, reserved 1048576K
+
+Card table byte_map: [0x0000000012420000,0x00000000127e0000] byte_map_base: 0x0000000011fdc000
+
+Marking Bits: (ParMarkBitMap*) 0x000000005676a6c0
+ Begin Bits: [0x0000000012c60000, 0x0000000014a40000)
+ End Bits:   [0x0000000014a40000, 0x0000000016820000)
+
+Polling page: 0x0000000002d30000
+
+CodeCache: size=245760Kb used=3411Kb max_used=3423Kb free=242348Kb
+ bounds [0x0000000003060000, 0x00000000033c0000, 0x0000000012060000]
+ total_blobs=1238 nmethods=875 adapters=285
+ compilation: enabled
+
+Compilation events (10 events):
+Event: 5.998 Thread 0x00000000175bc000 nmethod 869 0x00000000033afad0 code [0x00000000033afc40, 0x00000000033afeb0]
+Event: 6.000 Thread 0x000000001755f000  870       4       java.util.HashMap::putVal (300 bytes)
+Event: 6.004 Thread 0x00000000175bc000  874       3       org.mockito.cglib.core.AbstractClassGenerator::getCurrent (10 bytes)
+Event: 6.004 Thread 0x00000000175bc000 nmethod 874 0x00000000033af5d0 code [0x00000000033af740, 0x00000000033afa28]
+Event: 6.005 Thread 0x00000000175bc000  875       3       org.mockito.cglib.proxy.MethodProxy$CreateInfo::<init> (47 bytes)
+Event: 6.006 Thread 0x00000000175bc000 nmethod 875 0x00000000033b1810 code [0x00000000033b19a0, 0x00000000033b1fe8]
+Event: 6.016 Thread 0x000000001755f000 nmethod 870 0x00000000033b6950 code [0x00000000033b6b00, 0x00000000033b7528]
+Event: 6.016 Thread 0x000000001755f000  872       4       java.lang.StringBuilder::toString (17 bytes)
+Event: 6.022 Thread 0x000000001755f000 nmethod 872 0x00000000033b7c10 code [0x00000000033b7d80, 0x00000000033b8178]
+Event: 6.022 Thread 0x000000001755f000  871       4       java.util.HashMap::put (13 bytes)
+
+GC Heap History (0 events):
+No events
+
+Deoptimization events (0 events):
+No events
+
+Internal exceptions (10 events):
+Event: 0.253 Thread 0x0000000002f62800 Exception <a 'java/lang/NoSuchMethodError': Method sun.misc.Unsafe.prefetchRead(Ljava/lang/Object;J)V name or signature does not match> (0x00000000d8307f60) thrown at [C:\re\workspace\8-2-build-windows-amd64-cygwin\jdk8u111\7883\hotspot\src\share\vm\prims
+Event: 3.325 Thread 0x0000000002f62800 Exception <a 'java/io/FileNotFoundException'> (0x00000000d8369ca8) thrown at [C:\re\workspace\8-2-build-windows-amd64-cygwin\jdk8u111\7883\hotspot\src\share\vm\prims\jni.cpp, line 709]
+Event: 4.052 Thread 0x0000000002f62800 Exception <a 'java/security/PrivilegedActionException'> (0x00000000d8673b10) thrown at [C:\re\workspace\8-2-build-windows-amd64-cygwin\jdk8u111\7883\hotspot\src\share\vm\prims\jvm.cpp, line 1386]
+Event: 4.053 Thread 0x0000000002f62800 Exception <a 'java/security/PrivilegedActionException'> (0x00000000d8673f08) thrown at [C:\re\workspace\8-2-build-windows-amd64-cygwin\jdk8u111\7883\hotspot\src\share\vm\prims\jvm.cpp, line 1386]
+Event: 4.057 Thread 0x0000000002f62800 Exception <a 'java/security/PrivilegedActionException'> (0x00000000d86781c0) thrown at [C:\re\workspace\8-2-build-windows-amd64-cygwin\jdk8u111\7883\hotspot\src\share\vm\prims\jvm.cpp, line 1386]
+Event: 4.057 Thread 0x0000000002f62800 Exception <a 'java/security/PrivilegedActionException'> (0x00000000d86785b8) thrown at [C:\re\workspace\8-2-build-windows-amd64-cygwin\jdk8u111\7883\hotspot\src\share\vm\prims\jvm.cpp, line 1386]
+Event: 4.715 Thread 0x0000000002f62800 Exception <a 'sun/nio/fs/WindowsException'> (0x00000000d89e6938) thrown at [C:\re\workspace\8-2-build-windows-amd64-cygwin\jdk8u111\7883\hotspot\src\share\vm\prims\jni.cpp, line 709]
+Event: 5.649 Thread 0x0000000002f62800 Exception <a 'java/lang/NoSuchFieldError': method resolution failed> (0x00000000d92fdc90) thrown at [C:\re\workspace\8-2-build-windows-amd64-cygwin\jdk8u111\7883\hotspot\src\share\vm\prims\methodHandles.cpp, line 1146]
+Event: 5.677 Thread 0x0000000002f62800 Exception <a 'java/lang/NoSuchFieldError': method resolution failed> (0x00000000d930b380) thrown at [C:\re\workspace\8-2-build-windows-amd64-cygwin\jdk8u111\7883\hotspot\src\share\vm\prims\methodHandles.cpp, line 1146]
+Event: 5.973 Thread 0x0000000002f62800 Exception <a 'java/io/FileNotFoundException'> (0x00000000d996cf98) thrown at [C:\re\workspace\8-2-build-windows-amd64-cygwin\jdk8u111\7883\hotspot\src\share\vm\prims\jni.cpp, line 709]
+
+Events (10 events):
+Event: 6.017 loading class sun/misc/FloatingDecimal$ASCIIToBinaryBuffer
+Event: 6.018 loading class sun/misc/FloatingDecimal$ASCIIToBinaryBuffer done
+Event: 6.018 loading class java/net/DualStackPlainSocketImpl
+Event: 6.020 loading class java/net/DualStackPlainSocketImpl done
+Event: 6.021 loading class java/net/InetSocketAddress
+Event: 6.021 loading class java/net/InetSocketAddress done
+Event: 6.021 loading class java/net/InetSocketAddress$InetSocketAddressHolder
+Event: 6.021 loading class java/net/InetSocketAddress$InetSocketAddressHolder done
+Event: 6.023 loading class sun/net/NetHooks
+Event: 6.023 loading class sun/net/NetHooks done
+
+
+Dynamic libraries:
+0x00007ff7fc430000 - 0x00007ff7fc467000 	C:\Program Files\Java\jdk1.8.0_111\bin\java.exe
+0x00007ffab4d70000 - 0x00007ffab4f68000 	C:\WINDOWS\SYSTEM32\ntdll.dll
+0x00007ffab3fc0000 - 0x00007ffab407d000 	C:\WINDOWS\System32\KERNEL32.DLL
+0x00007ffab2710000 - 0x00007ffab29de000 	C:\WINDOWS\System32\KERNELBASE.dll
+0x00007ffab4c80000 - 0x00007ffab4d2e000 	C:\WINDOWS\System32\ADVAPI32.dll
+0x00007ffab31b0000 - 0x00007ffab324e000 	C:\WINDOWS\System32\msvcrt.dll
+0x00007ffab2dd0000 - 0x00007ffab2e6c000 	C:\WINDOWS\System32\sechost.dll
+0x00007ffab4b50000 - 0x00007ffab4c75000 	C:\WINDOWS\System32\RPCRT4.dll
+0x00007ffab2f50000 - 0x00007ffab30f0000 	C:\WINDOWS\System32\USER32.dll
+0x00007ffab2da0000 - 0x00007ffab2dc2000 	C:\WINDOWS\System32\win32u.dll
+0x00007ffab3550000 - 0x00007ffab357a000 	C:\WINDOWS\System32\GDI32.dll
+0x00007ffab2600000 - 0x00007ffab270b000 	C:\WINDOWS\System32\gdi32full.dll
+0x00007ffab29e0000 - 0x00007ffab2a7d000 	C:\WINDOWS\System32\msvcp_win.dll
+0x00007ffab2490000 - 0x00007ffab2590000 	C:\WINDOWS\System32\ucrtbase.dll
+0x00007ffa9bb20000 - 0x00007ffa9bdba000 	C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.1110_none_60b5254171f9507e\COMCTL32.dll
+0x00007ffab30f0000 - 0x00007ffab3120000 	C:\WINDOWS\System32\IMM32.DLL
+0x0000000057b30000 - 0x0000000057c02000 	C:\Program Files\Java\jdk1.8.0_111\jre\bin\msvcr100.dll
+0x0000000055f50000 - 0x00000000567ea000 	C:\Program Files\Java\jdk1.8.0_111\jre\bin\server\jvm.dll
+0x00007ffab4b40000 - 0x00007ffab4b48000 	C:\WINDOWS\System32\PSAPI.DLL
+0x00007ffa9aa40000 - 0x00007ffa9aa49000 	C:\WINDOWS\SYSTEM32\WSOCK32.dll
+0x00007ffab3580000 - 0x00007ffab35eb000 	C:\WINDOWS\System32\WS2_32.dll
+0x00007ffaa6ae0000 - 0x00007ffaa6b07000 	C:\WINDOWS\SYSTEM32\WINMM.dll
+0x00007ffaa8e50000 - 0x00007ffaa8e5a000 	C:\WINDOWS\SYSTEM32\VERSION.dll
+0x0000000057ae0000 - 0x0000000057aef000 	C:\Program Files\Java\jdk1.8.0_111\jre\bin\verify.dll
+0x0000000057ab0000 - 0x0000000057ad9000 	C:\Program Files\Java\jdk1.8.0_111\jre\bin\java.dll
+0x0000000056b00000 - 0x0000000056b35000 	C:\Program Files\Java\jdk1.8.0_111\jre\bin\jdwp.dll
+0x0000000056af0000 - 0x0000000056af8000 	C:\Program Files\Java\jdk1.8.0_111\jre\bin\npt.dll
+0x0000000055f30000 - 0x0000000055f46000 	C:\Program Files\Java\jdk1.8.0_111\jre\bin\zip.dll
+0x00007ffab3600000 - 0x00007ffab3d44000 	C:\WINDOWS\System32\SHELL32.dll
+0x00007ffab0530000 - 0x00007ffab0cc4000 	C:\WINDOWS\SYSTEM32\windows.storage.dll
+0x00007ffab4730000 - 0x00007ffab4a84000 	C:\WINDOWS\System32\combase.dll
+0x00007ffab1e80000 - 0x00007ffab1eb0000 	C:\WINDOWS\SYSTEM32\Wldp.dll
+0x00007ffab4680000 - 0x00007ffab472d000 	C:\WINDOWS\System32\SHCORE.dll
+0x00007ffab3d60000 - 0x00007ffab3db5000 	C:\WINDOWS\System32\shlwapi.dll
+0x00007ffab23d0000 - 0x00007ffab23ef000 	C:\WINDOWS\SYSTEM32\profapi.dll
+0x0000000056b40000 - 0x0000000056b4b000 	C:\Program Files\Java\jdk1.8.0_111\jre\bin\dt_shmem.dll
+0x0000000055f10000 - 0x0000000055f2a000 	C:\Program Files\Java\jdk1.8.0_111\jre\bin\net.dll
+0x00007ffab1be0000 - 0x00007ffab1c4a000 	C:\WINDOWS\system32\mswsock.dll
+0x00007ffaad4c0000 - 0x00007ffaad4d7000 	C:\WINDOWS\system32\napinsp.dll
+0x00007ffaad4a0000 - 0x00007ffaad4bb000 	C:\WINDOWS\system32\pnrpnsp.dll
+0x00007ffaab660000 - 0x00007ffaab675000 	C:\WINDOWS\system32\wshbth.dll
+0x00007ffaae080000 - 0x00007ffaae09d000 	C:\WINDOWS\system32\NLAapi.dll
+0x00007ffab1870000 - 0x00007ffab18ab000 	C:\WINDOWS\SYSTEM32\IPHLPAPI.DLL
+0x00007ffab18b0000 - 0x00007ffab197b000 	C:\WINDOWS\SYSTEM32\DNSAPI.dll
+0x00007ffab35f0000 - 0x00007ffab35f8000 	C:\WINDOWS\System32\NSI.dll
+0x00007ffaad480000 - 0x00007ffaad492000 	C:\WINDOWS\System32\winrnr.dll
+0x00007ffaa1a90000 - 0x00007ffaa1a9a000 	C:\Windows\System32\rasadhlp.dll
+0x00007ffaa1ee0000 - 0x00007ffaa1f60000 	C:\WINDOWS\System32\fwpuclnt.dll
+0x00007ffab2a80000 - 0x00007ffab2aa7000 	C:\WINDOWS\System32\bcrypt.dll
+0x0000000055ef0000 - 0x0000000055f01000 	C:\Program Files\Java\jdk1.8.0_111\jre\bin\nio.dll
+0x0000000055d50000 - 0x0000000055ee8000 	C:\Program Files\Java\jdk1.8.0_111\jre\bin\awt.dll
+0x00007ffab32d0000 - 0x00007ffab339d000 	C:\WINDOWS\System32\OLEAUT32.dll
+0x00007ffaafc70000 - 0x00007ffaafd00000 	C:\WINDOWS\SYSTEM32\apphelp.dll
+0x00007ffa9f950000 - 0x00007ffa9fb34000 	C:\WINDOWS\SYSTEM32\dbghelp.dll
+0x00007ffab2c10000 - 0x00007ffab2c92000 	C:\WINDOWS\System32\bcryptPrimitives.dll
+
+VM Arguments:
+jvm_args: -Xdebug -Xrunjdwp:transport=dt_shmem,address=javadebug -ea 
+java_command: org.apache.tools.ant.taskdefs.optional.junit.JUnitTestRunner monopoly.ServerTest skipNonTests=false filtertrace=true haltOnError=false haltOnFailure=false showoutput=true outputtoformatters=true logfailedtests=true threadid=0 logtestlistenerevents=true formatter=org.apache.tools.ant.taskdefs.optional.junit.BriefJUnitResultFormatter formatter=org.apache.tools.ant.taskdefs.optional.junit.XMLJUnitResultFormatter,C:\Users\muhab\AppData\Local\Temp\TEST-monopoly.ServerTest.xml crashfile=C:\Users\muhab\NetBeansProjects\Monopoly\build\junitvmwatcher9051936131535991538.properties propsfile=C:\Users\muhab\NetBeansProjects\Monopoly\build\junit7180430340898811192.properties
+java_class_path (initial): C:\Users\muhab\Desktop\THE GREEN ONE GAME\lib\jiconfont-1.0.0.jar;C:\Users\muhab\Desktop\THE GREEN ONE GAME\lib\jiconfont-bundle-1.4.0.jar;C:\Users\muhab\Desktop\THE GREEN ONE GAME\lib\jiconfont-elusive-2.0.3.jar;C:\Users\muhab\Desktop\THE GREEN ONE GAME\lib\jiconfont-entypo-2.0.3.jar;C:\Users\muhab\Desktop\THE GREEN ONE GAME\lib\jiconfont-font_awesome-4.7.0.1.jar;C:\Users\muhab\Desktop\THE GREEN ONE GAME\lib\jiconfont-google_material_design_icons-2.2.0.2.jar;C:\Users\muhab\Desktop\THE GREEN ONE GAME\lib\jiconfont-open_iconic-1.1.1.3.jar;C:\Users\muhab\Desktop\THE GREEN ONE GAME\lib\jiconfont-typicons-2.0.7.1.jar;C:\Users\muhab\Desktop\Tests\lib\sqlite-jdbc-3.40.1.0.jar;C:\Users\muhab\NetBeansProjects\Monopoly\build\classes;C:\Program Files\NetBeans 8.2\platform\modules\ext\junit-4.12.jar;C:\Program Files\NetBeans 8.2\platform\modules\ext\hamcrest-core-1.3.jar;C:\Users\muhab\Downloads\jar_files (16)\mockito-all-2.0.2-beta.jar;C:\Users\muhab\NetBeansProjects\Monopoly\build\test\classes;C:\Program Files\NetBeans 8.2\extide\ant\lib\ant-launcher.jar;C:\Program Files\NetBeans 8.2\extide\ant\lib\ant.jar;C:\Program Files\NetBeans 8.2\extide\ant\lib\ant-junit.jar;C:\Program Files\NetBeans 8.2\extide\ant\lib\ant-junit4.jar
+Launcher Type: SUN_STANDARD
+
+Environment Variables:
+PATH=C:\app\muhab\product\18.0.0\dbhomeXE\bin;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Inno Setup 6;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\MATLAB\R2015b\runtime\win32;C:\Program Files (x86)\MATLAB\R2015b\bin;C:\Program Files (x86)\MATLAB\R2015b\polyspace\bin;C:\Program Files (x86)\MATLAB\R2015b\bin\win32;C:\Program Files\Git\cmd;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\dotnet\;C:\Program Files\Docker\Docker\resources\bin;C:\Users\muhab\Documents\Leiningen;C:\Users\muhab\.clojure\tools;C:\Program Files\MySQL\MySQL Shell 8.0\bin\;C:\Program Files\Java\jdk1.8.0_251\bin;C:\Users\muhab\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\muhab\AppData\Local\Microsoft\WindowsApps;C:\Users\muhab\AppData\Local\GitHubDesktop\bin;C:\Users\muhab\.dotnet\tools;C:\MinGW\bin;
+USERNAME=muhab
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=AMD64 Family 21 Model 112 Stepping 0, AuthenticAMD
+
+
+
+---------------  S Y S T E M  ---------------
+
+OS: Windows 10.0 , 64 bit Build 19041 (10.0.19041.1806)
+
+CPU:total 2 (2 cores per cpu, 1 threads per core) family 21 model 112 stepping 0, cmov, cx8, fxsr, mmx, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, avx, avx2, aes, clmul, mmxext, 3dnowpref, lzcnt, sse4a, tsc, tscinvbit, tscinv, bmi1
+
+Memory: 4k page, physical 7827192k(3199020k free), swap 14380792k(7407032k free)
+
+vm_info: Java HotSpot(TM) 64-Bit Server VM (25.111-b14) for windows-amd64 JRE (1.8.0_111-b14), built on Sep 22 2016 19:24:05 by "java_re" with MS VC++ 10.0 (VS2010)
+
+time: Sat Apr 29 18:28:29 2023
+elapsed time: 6 seconds (0d 0h 0m 6s)
+
