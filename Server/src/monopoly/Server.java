@@ -172,7 +172,7 @@ public class Server {
         this.latestData = data;
         List<ClientHandler> handlers
                 = new ArrayList<>(this.clients.values());
-        handlers.stream().filter((handler) -> !(!handler.isRunning())).forEachOrdered((handler) -> {
+        handlers.stream().filter((handler) -> handler.isRunning()).forEachOrdered((handler) -> {
             try {
                 handler.sendData(data);
             } catch (IOException ex) {
