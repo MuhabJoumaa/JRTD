@@ -1,6 +1,8 @@
 package monopoly;
 
 import java.awt.Color;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.File;
 import java.util.concurrent.ExecutionException;
 import java.util.logging.Level;
@@ -20,6 +22,12 @@ public class MainFrame extends javax.swing.JFrame {
 
     public MainFrame() {
         this.initComponents();
+        this.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent evt) {
+                MainFrame.this.closeApp();
+            }
+        });
         this.setIconImage(
                 new ImageIcon(
                         new File("Images/icon.png").getAbsolutePath()
@@ -32,7 +40,7 @@ public class MainFrame extends javax.swing.JFrame {
         this.title = new javax.swing.JLabel();
         this.start = new javax.swing.JButton();
         this.exit = new javax.swing.JButton();
-        this.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        this.setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         this.setTitle("Just Roll The Dice");
         this.setBackground(new java.awt.Color(0, 250, 0));
         this.setLocationByPlatform(true);
@@ -214,21 +222,21 @@ public class MainFrame extends javax.swing.JFrame {
         if (parts.length != 4) {
             return false;
         }
-        for (int i = 0; i < parts.length; i++) {
-            if (parts[i].isEmpty() || parts[i].length() > 3) {
+        for (String part : parts) {
+            if (part.isEmpty() || part.length() > 3) {
                 return false;
             }
-            for (int j = 0; j < parts[i].length(); j++) {
-                if (!Character.isDigit(parts[i].charAt(j))) {
+            for (int j = 0; j < part.length(); j++) {
+                if (!Character.isDigit(part.charAt(j))) {
                     return false;
                 }
             }
             try {
-                int value = Integer.parseInt(parts[i]);
+                int value = Integer.parseInt(part);
                 if (value < 0 || value > 255) {
                     return false;
                 }
-            } catch (NumberFormatException ex) {
+            }catch (NumberFormatException ex) {
                 return false;
             }
         }
@@ -293,13 +301,17 @@ public class MainFrame extends javax.swing.JFrame {
             this.client = null;
         }
     }
-
-    private void exitActionPerformed(java.awt.event.ActionEvent evt) {
+    
+    private void closeApp() {
         if (this.client != null) {
             this.client.closeConnection();
         }
         this.dispose();
         System.exit(0);
+    }
+
+    private void exitActionPerformed(java.awt.event.ActionEvent evt) {
+        this.closeApp();
     }
 
     private void startMouseEntered(java.awt.event.MouseEvent evt) {

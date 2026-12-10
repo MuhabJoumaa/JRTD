@@ -3,6 +3,8 @@ package monopoly;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Image;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
@@ -80,6 +82,13 @@ public class GameGraphics extends javax.swing.JFrame implements PlayersScanning 
         this.diceFace5Image = new ImageIcon(this.getResource("/Images/5.jpg"));
         this.diceFace6Image = new ImageIcon(this.getResource("/Images/6.jpg"));
         this.initComponents();
+        this.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent evt) {
+                GameGraphics.this.dispose();
+                System.exit(0);
+            }
+        });
         this.setIconImage(new ImageIcon(this.getResource("/Images/icon.png")).getImage());
         this.initDicesIcons();
         this.initializePlayers();
@@ -280,7 +289,14 @@ public class GameGraphics extends javax.swing.JFrame implements PlayersScanning 
         if (this.server == null) {
             return;
         }
-        Data gameData = new Data(this.playersQueue, this.playersPoints, this.playersNicknames, this.stopGame, this.winner);
+        Data gameData = new Data(
+                this.playersQueue,
+                this.playersPoints, 
+                this.playersNicknames,
+                this.stopGame,
+                this.winner,
+                this.server.getConnectedClients()
+        );
         this.server.broadcast(gameData);
     }
 
@@ -344,10 +360,7 @@ public class GameGraphics extends javax.swing.JFrame implements PlayersScanning 
     }
 
     private void finishGame() {
-        if (this.scanningPlayersTimer != null) {
-            this.scanningPlayersTimer.cancel();
-            this.scanningPlayersTimer = null;
-        }
+        this.stopScanningTimer();
         String winnerName = this.playersNicknames.get(this.winner);
         if (winnerName == null || winnerName.trim().isEmpty()) {
             winnerName = this.winner;
@@ -459,6 +472,11 @@ public class GameGraphics extends javax.swing.JFrame implements PlayersScanning 
     @Override
     public void dispose() {
         this.stopScanningTimer();
+        this.databaseExecutor.shutdown();
+        if (this.server != null) {
+            this.server.closeServer();
+        }
+        this.db.closeConnection();
         this.soundExecutor.shutdownNow();
         if (this.soundeffects.clip != null) {
             this.soundeffects.clip.stop();
@@ -475,7 +493,7 @@ public class GameGraphics extends javax.swing.JFrame implements PlayersScanning 
         jPanel = new javax.swing.JPanel();
         dice2 = new javax.swing.JLabel();
         dice1 = new javax.swing.JLabel();
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         setTitle("Just Roll The Dice");
         setResizable(false);
         playersStatusesLabel.setBackground(new java.awt.Color(0, 0, 0));

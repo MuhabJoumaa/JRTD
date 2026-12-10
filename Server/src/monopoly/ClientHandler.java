@@ -28,13 +28,9 @@ public class ClientHandler implements Runnable {
         try {
             this.socket.setTcpNoDelay(true);
             this.socket.setKeepAlive(true);
-            this.output = new ObjectOutputStream(
-                    this.socket.getOutputStream()
-            );
+            this.output = new ObjectOutputStream(this.socket.getOutputStream());
             this.output.flush();
-            this.input = new ObjectInputStream(
-                    this.socket.getInputStream()
-            );
+            this.input = new ObjectInputStream(this.socket.getInputStream());
             this.server.onClientReady(this);
             while (this.running) {
                 Object receivedObject = this.input.readObject();

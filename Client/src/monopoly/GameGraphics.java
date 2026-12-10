@@ -3,6 +3,8 @@ package monopoly;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Image;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
@@ -31,6 +33,7 @@ public final class GameGraphics extends javax.swing.JFrame {
     private final Map<String, Boolean> playersQueue;
     private final Map<String, Double> playersPoints;
     private final Map<String, String> playersNicknames;
+    private final List<String> connectedClients;
     private final Icon eercast;
     private final SoundEffects soundeffects;
     private final URL rollingDiceSoundEffect;
@@ -62,6 +65,7 @@ public final class GameGraphics extends javax.swing.JFrame {
         this.playersQueue = new HashMap<>();
         this.playersPoints = new HashMap<>();
         this.playersNicknames = new HashMap<>();
+        this.connectedClients = new ArrayList<>();
         this.diceFacesList = new ArrayList<>(6);
         this.soundeffects = new SoundEffects();
         this.connectionAvailable = true;
@@ -76,6 +80,13 @@ public final class GameGraphics extends javax.swing.JFrame {
         this.diceFace5Image = new ImageIcon(this.getResource("/Images/5.jpg"));
         this.diceFace6Image = new ImageIcon(this.getResource("/Images/6.jpg"));
         this.initComponents();
+        this.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent evt) {
+                GameGraphics.this.dispose();
+                System.exit(0);
+            }
+        });
         this.setIconImage(new ImageIcon(this.getResource("/Images/icon.png")).getImage());
         this.initDicesIcons();
         this.go.setEnabled(false);
@@ -227,6 +238,8 @@ public final class GameGraphics extends javax.swing.JFrame {
         this.playersPoints.putAll(receivedData.getPlayersPoints());
         this.playersNicknames.clear();
         this.playersNicknames.putAll(receivedData.getPlayersNicknames());
+        this.connectedClients.clear();
+        this.connectedClients.addAll(receivedData.getConnectedClients());
         this.playersNicknames.put(this.myIPAddress, this.nickname);
         this.ipAddresses.clear();
         this.ipAddresses.addAll(receivedData.getPlayersQueue().keySet());
@@ -253,6 +266,8 @@ public final class GameGraphics extends javax.swing.JFrame {
         this.playersStatusesLabel.setText("Connection to the server was lost.");
         this.stopScanningTimer();
         JOptionPane.showMessageDialog(this, "The connection to the server has been lost.", "Connection Error", JOptionPane.ERROR_MESSAGE);
+        this.client.closeConnection();
+        System.exit(0);
     }
 
     private void finishGame() {
@@ -287,9 +302,11 @@ public final class GameGraphics extends javax.swing.JFrame {
             if (ipAddress.equals(this.myIPAddress)) {
                 status.append(" Connected");
             } else if (ipAddress.equals(this.client.getServerIPAddress())) {
-                status.append(" Server");
+                status.append(" Server Connected");
+            } else if (this.connectedClients.contains(ipAddress)) {
+                status.append(" Connected");
             } else {
-                status.append(" In Game");
+                status.append(" Not Connected");
             }
             status.append("     ");
             if ((i + 1) % 4 == 0) {
@@ -324,7 +341,7 @@ public final class GameGraphics extends javax.swing.JFrame {
             this.scanningPlayersTimer = null;
         }
     }
-    
+
     protected void sendRegistration() {
         if (!this.connectionAvailable || this.gameFinished) {
             return;
@@ -365,7 +382,7 @@ public final class GameGraphics extends javax.swing.JFrame {
         this.jPanel = new javax.swing.JPanel();
         this.dice2 = new javax.swing.JLabel();
         this.dice1 = new javax.swing.JLabel();
-        this.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        this.setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         this.setTitle("Just Roll The Dice");
         this.setResizable(false);
         this.playersStatusesLabel.setBackground(new java.awt.Color(0, 0, 0));

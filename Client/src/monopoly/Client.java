@@ -77,9 +77,7 @@ public class Client {
     }
 
     public boolean isConnected() {
-        return this.running
-                && this.clientSocket.isConnected()
-                && !this.clientSocket.isClosed();
+        return this.running && this.clientSocket.isConnected() && !this.clientSocket.isClosed();
     }
 
     public void closeConnection() {
@@ -87,10 +85,7 @@ public class Client {
         try {
             this.clientSocket.close();
         } catch (IOException ex) {
-            System.err.println(
-                    "Could not close the client connection: "
-                    + ex.getMessage()
-            );
+            System.err.println("Could not close the client connection: " + ex.getMessage());
         }
     }
 

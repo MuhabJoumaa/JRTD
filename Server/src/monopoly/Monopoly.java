@@ -20,7 +20,7 @@ public class Monopoly {
             SwingUtilities.invokeLater(() -> {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Sorry, An Internet Connection Is Required To Start The Game",
+                        "Sorry, A Network Connection Is Required To Start The Game",
                         "Failure",
                         JOptionPane.ERROR_MESSAGE
                 );

@@ -1,6 +1,8 @@
 package monopoly;
 
 import java.awt.Color;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.File;
 import java.io.IOException;
 import java.net.Inet4Address;
@@ -66,6 +68,12 @@ public class MainFrame extends javax.swing.JFrame implements PlayersScanning {
                 new ArrayList<>(MAX_PLAYERS)
         );
         this.initComponents();
+        this.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent evt) {
+                MainFrame.this.closeApp();
+            }
+        });
         this.setIconImage(
                 new ImageIcon(
                         new File("Images/icon.png").getAbsolutePath()
@@ -86,7 +94,7 @@ public class MainFrame extends javax.swing.JFrame implements PlayersScanning {
         stopTimer = new javax.swing.JButton();
         jScrollPane2 = new javax.swing.JScrollPane();
         playersTextArea = new javax.swing.JTextArea();
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         setTitle("Just Roll The Dice");
         setBackground(new java.awt.Color(0, 250, 0));
         setLocationByPlatform(true);
@@ -364,10 +372,7 @@ public class MainFrame extends javax.swing.JFrame implements PlayersScanning {
             );
             return;
         }
-        this.nickname = JOptionPane.showInputDialog(
-                this,
-                "Enter your player's nickname"
-        );
+        this.nickname = JOptionPane.showInputDialog(this, "Enter your player's nickname");
         if (this.nickname == null) {
             return;
         }
@@ -384,19 +389,14 @@ public class MainFrame extends javax.swing.JFrame implements PlayersScanning {
         this.gameStarting = true;
         this.start.setEnabled(false);
         this.stopTimer();
-        this.startServerThreadInBackground(
-                this.serverIPAddress,
-                this.hostIPAddress,
-                discoveredIPs
-        );
+        this.startServerThreadInBackground(this.serverIPAddress, this.hostIPAddress, discoveredIPs);
     }
 
     private void startServerThreadInBackground(
             final InetAddress serverIPAddress,
             final String hostIPAddress,
             final List<String> discoveredIPs) {
-        SwingWorker<Server, Void> worker
-                = new SwingWorker<Server, Void>() {
+        SwingWorker<Server, Void> worker = new SwingWorker<Server, Void>() {
             @Override
             protected Server doInBackground() throws Exception {
                 return new Server(
@@ -463,13 +463,18 @@ public class MainFrame extends javax.swing.JFrame implements PlayersScanning {
         );
     }
 
-    private void exitActionPerformed(java.awt.event.ActionEvent evt) {
+    private void closeApp() {
         this.stopTimer();
         if (this.server != null) {
             this.server.closeServer();
         }
         this.db.closeConnection();
+        this.dispose();
         System.exit(0);
+    }
+
+    private void exitActionPerformed(java.awt.event.ActionEvent evt) {
+        this.closeApp();
     }
 
     private void stopTimerActionPerformed(java.awt.event.ActionEvent evt) {

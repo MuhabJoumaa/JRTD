@@ -34,7 +34,6 @@ public class Server {
     public Server(
             InetAddress bindAddress,
             List<String> discoveredIPs) throws IOException {
-
         if (bindAddress == null) {
             throw new IllegalArgumentException(
                     "Server bind address cannot be null."
@@ -140,7 +139,7 @@ public class Server {
     }
 
     protected void onClientReady(ClientHandler handler) {
-        Data currentData = this.latestData;
+        /* Data currentData = this.latestData;
         if (currentData != null) {
             try {
                 handler.sendData(currentData);
@@ -151,12 +150,14 @@ public class Server {
                 );
                 handler.closeConnection();
             }
+        } */
+        GameGraphics currentGame = this.game;
+        if (currentGame != null) {
+            SwingUtilities.invokeLater(currentGame::broadcastGameState);
         }
     }
 
-    protected void onDataReceived(
-            final String clientIP,
-            final Data receivedData) {
+    protected void onDataReceived(final String clientIP, final Data receivedData) {
         SwingUtilities.invokeLater(() -> {
             GameGraphics currentGame = Server.this.game;
             if (currentGame != null) {
@@ -174,20 +175,15 @@ public class Server {
                 = new ArrayList<>(this.clients.values());
         handlers.stream().filter((handler) -> handler.isRunning()).forEachOrdered((handler) -> {
             try {
-                handler.sendData(data);
+                handler.sendData(this.latestData);
             } catch (IOException ex) {
-                System.err.println(
-                        "Could not send data to "
-                        + handler.getClientIP()
-                );
+                System.err.println("Could not send data to " + handler.getClientIP());
                 handler.closeConnection();
             }
         });
     }
 
-    protected void sendDataToClient(
-            String playerIP,
-            Data data) {
+    protected void sendDataToClient(String playerIP, Data data) {
         ClientHandler handler = this.clients.get(playerIP);
         if (handler == null) {
             return;
@@ -195,24 +191,26 @@ public class Server {
         try {
             handler.sendData(data);
         } catch (IOException ex) {
-            System.err.println(
-                    "Could not send data to " + playerIP
-            );
+            System.err.println("Could not send data to " + playerIP);
             handler.closeConnection();
         }
     }
 
-    protected void removeClient(
-            String clientIP,
-            ClientHandler handler) {
+    protected void removeClient(String clientIP, ClientHandler handler) {
+        boolean removed = false;
         synchronized (this.clientsLock) {
             if (this.clients.get(clientIP) == handler) {
                 this.clients.remove(clientIP);
+                removed = true;
             }
         }
-        System.out.println(
-                "Removed client: " + clientIP
-        );
+        if (removed) {
+            System.out.println("Removed client: " + clientIP);
+            GameGraphics currentGame = this.game;
+            if (currentGame != null) {
+                SwingUtilities.invokeLater(currentGame::broadcastGameState);
+            }
+        }
     }
 
     public boolean isClientConnected(String clientIP) {
